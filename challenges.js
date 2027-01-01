@@ -5,6 +5,7 @@ Run with Node.js: node challenges.js
 */
 
 "use strict";
+import { avatarCharacters } from "./avatar-characters.js";
 
 // EASY
 // 1. Greeting: Return "Welcome back, NAME!" using the name provided.
@@ -102,7 +103,7 @@ function highlyRatedMovies(movies) {
 // Return the total cost of all items.
 function cartTotal(cart) {
   let total = 0;
-  
+
   for (let item of cart) {
     total += item["price"] * item["quantity"];
   }
@@ -113,11 +114,23 @@ function cartTotal(cart) {
 // HARD
 // 11. Character Search: Given an array of character objects, return the
 // character whose name matches searchName (case-insensitive). Return null if absent.
-function findCharacter(characters, searchName) {}
+function findCharacter(characters, searchName) {
+  for (let character of characters) {
+    if (character.name.toLowerCase() === searchName.toLowerCase()) {
+      return character;
+    }
+  }
+  return null;
+}
 
 // 12. Group by Nation: Given character objects with a nation property,
 // return an object grouping characters into arrays by nation.
-function groupByNation(characters) {}
+function groupByNation(characters) {
+  let result = {}
+  for (let character of characters) {
+
+  }
+}
 
 // 13. Async User Lookup: Fetch JSON from url and return the parsed data.
 // Throw a useful error if the response is not OK.
@@ -165,7 +178,11 @@ console.log(
 console.log("------------ 10 -----------");
 console.log(cartTotal([{ name: "Tea", price: 3, quantity: 2 }])); // 6
 
-module.exports = {
+console.log("------------ 11 -----------");
+console.log(findCharacter(avatarCharacters, "Mai"));
+
+
+export {
   greeting,
   toFahrenheit,
   evenOrOdd,
