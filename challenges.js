@@ -8,13 +8,15 @@ Run with Node.js: node challenges.js
 
 // EASY
 // 1. Greeting: Return "Welcome back, NAME!" using the name provided.
-console.log("------------ 1 ------------");
 function greeting(name) {
   return `Welcome back, ${name}!`;
 }
 
 // 2. Temperature: Convert Celsius to Fahrenheit. Formula: (C * 9/5) + 32.
-function toFahrenheit(celsius) {}
+function toFahrenheit(celsius) {
+  let result = (celsius * 9) / 5 + 32;
+  return result;
+}
 
 // 3. Even or Odd: Return "even" or "odd" for a whole number.
 function evenOrOdd(number) {}
@@ -77,8 +79,10 @@ class LibraryManager {
 }
 
 // Suggested self-checks (uncomment after completing the challenges):
+console.log("------------ 1 ------------");
 console.log(greeting("Aang")); // Welcome back, Aang!
-// console.log(toFahrenheit(0));                     // 32
+console.log("------------ 2 ------------");
+console.log(toFahrenheit(0)); // 32
 // console.log(evenOrOdd(7));                        // odd
 // console.log(countVowels("Katara"));               // 3
 // console.log(findHighest([4, 10, 2]));             // 10
