@@ -25,7 +25,18 @@ function evenOrOdd(number) {
 
 // 4. Count Vowels: Return the number of vowels (a, e, i, o, u) in a string.
 // Treat uppercase and lowercase letters the same.
-function countVowels(word) {}
+function countVowels(word) {
+  const newWord = word.toLowerCase();
+  const vowels = ["a", "e", "i", "o", "u"];
+  let count = 0;
+  for (let i = 0; i < newWord.length; i++) {
+    if (vowels.includes(newWord[i])) {
+      count++;
+    }
+  }
+
+  return count;
+}
 
 // 5. Find the Highest: Return the largest number in an array.
 // Assume the array contains at least one number.
@@ -88,7 +99,7 @@ console.log(toFahrenheit(0)); // 32
 console.log("------------ 3 ------------");
 console.log(evenOrOdd(7)); // odd
 console.log("------------ 4 ------------");
-// console.log(countVowels("Katara"));               // 3
+console.log(countVowels("Katara")); // 3
 console.log("------------ 5 ------------");
 // console.log(findHighest([4, 10, 2]));             // 10
 console.log("------------ 6 ------------");
