@@ -160,7 +160,19 @@ async function fetchData(url) {
 
 // 14. Retry: Run asyncTask up to attempts times. Return the first successful
 // result. If all attempts fail, throw the last error.
-async function retry(asyncTask, attempts) {}
+async function retry(asyncTask, attempts) {
+  let lastError;
+
+  for (let i = 0; i < attempts; i++) {
+    try {
+      return await asyncTask();
+    } catch (error) {
+      lastError = error;
+    }
+  }
+
+  throw lastError;
+}
 
 // 15. Library Manager: Build a class that stores books.
 // Methods: addBook(book), removeBook(id), findBook(id), getAvailableBooks().
@@ -183,7 +195,7 @@ class LibraryManager {
   }
 
   getAvailableBooks() {
-    return this.books.filter((book) => book.checkedOut === false)
+    return this.books.filter((book) => book.checkedOut === false);
   }
 }
 
@@ -240,4 +252,3 @@ export {
   retry,
   LibraryManager,
 };
-
