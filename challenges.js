@@ -89,12 +89,14 @@ function averageScore(scores) {
   if (scores.length === 0) return 0;
 
   let count = scores.length;
-  return scores.reduce((acc, current) => acc + current) / count;
+  return scores.reduce((acc, current) => acc + current, 0) / count;
 }
 
 // 9. Movie Filter: Given an array of movie objects with title and rating,
 // return only movies with a rating of 8 or higher.
-function highlyRatedMovies(movies) {}
+function highlyRatedMovies(movies) {
+  return movies.filter((movie) => movie.rating >= 8);
+}
 
 // 10. Shopping Cart: Each item has name, price, and quantity.
 // Return the total cost of all items.
@@ -146,7 +148,12 @@ console.log(wordCount("Hi hi, team!")); // { hi: 2, team: 1 }
 console.log("------------ 8 ------------");
 console.log(averageScore([80, 90, 100])); // 90
 console.log("------------ 9 ------------");
-// console.log(highlyRatedMovies([{title:"A",rating:9},{title:"B",rating:7}]));
+console.log(
+  highlyRatedMovies([
+    { title: "A", rating: 9 },
+    { title: "B", rating: 7 },
+  ]),
+);
 console.log("------------ 10 -----------");
 // console.log(cartTotal([{name:"Tea",price:3,quantity:2}])); // 6
 
