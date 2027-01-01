@@ -85,7 +85,12 @@ function wordCount(sentence) {
 
 // 8. Student Average: Given an array of scores, return the average.
 // Return 0 for an empty array.
-function averageScore(scores) {}
+function averageScore(scores) {
+  if (scores.length === 0) return 0;
+
+  let count = scores.length;
+  return scores.reduce((acc, current) => acc + current) / count;
+}
 
 // 9. Movie Filter: Given an array of movie objects with title and rating,
 // return only movies with a rating of 8 or higher.
@@ -139,7 +144,7 @@ console.log(removeDuplicates([1, 1, 2, 3, 2])); // [1, 2, 3]
 console.log("------------ 7 ------------");
 console.log(wordCount("Hi hi, team!")); // { hi: 2, team: 1 }
 console.log("------------ 8 ------------");
-// console.log(averageScore([80, 90, 100]));         // 90
+console.log(averageScore([80, 90, 100])); // 90
 console.log("------------ 9 ------------");
 // console.log(highlyRatedMovies([{title:"A",rating:9},{title:"B",rating:7}]));
 console.log("------------ 10 -----------");
