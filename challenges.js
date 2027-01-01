@@ -19,7 +19,9 @@ function toFahrenheit(celsius) {
 }
 
 // 3. Even or Odd: Return "even" or "odd" for a whole number.
-function evenOrOdd(number) {}
+function evenOrOdd(number) {
+  return number % 2 === 0 ? "even" : "odd";
+}
 
 // 4. Count Vowels: Return the number of vowels (a, e, i, o, u) in a string.
 // Treat uppercase and lowercase letters the same.
@@ -83,13 +85,21 @@ console.log("------------ 1 ------------");
 console.log(greeting("Aang")); // Welcome back, Aang!
 console.log("------------ 2 ------------");
 console.log(toFahrenheit(0)); // 32
-// console.log(evenOrOdd(7));                        // odd
+console.log("------------ 3 ------------");
+console.log(evenOrOdd(7)); // odd
+console.log("------------ 4 ------------");
 // console.log(countVowels("Katara"));               // 3
+console.log("------------ 5 ------------");
 // console.log(findHighest([4, 10, 2]));             // 10
+console.log("------------ 6 ------------");
 // console.log(removeDuplicates([1, 1, 2, 3, 2]));   // [1, 2, 3]
+console.log("------------ 7 ------------");
 // console.log(wordCount("Hi hi, team!"));           // { hi: 2, team: 1 }
+console.log("------------ 8 ------------");
 // console.log(averageScore([80, 90, 100]));         // 90
+console.log("------------ 9 ------------");
 // console.log(highlyRatedMovies([{title:"A",rating:9},{title:"B",rating:7}]));
+console.log("------------ 10 -----------");
 // console.log(cartTotal([{name:"Tea",price:3,quantity:2}])); // 6
 
 module.exports = {
