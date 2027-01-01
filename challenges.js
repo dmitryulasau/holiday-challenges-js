@@ -100,7 +100,15 @@ function highlyRatedMovies(movies) {
 
 // 10. Shopping Cart: Each item has name, price, and quantity.
 // Return the total cost of all items.
-function cartTotal(cart) {}
+function cartTotal(cart) {
+  let total = 0;
+  
+  for (let item of cart) {
+    total += item["price"] * item["quantity"];
+  }
+
+  return total;
+}
 
 // HARD
 // 11. Character Search: Given an array of character objects, return the
@@ -155,7 +163,7 @@ console.log(
   ]),
 );
 console.log("------------ 10 -----------");
-// console.log(cartTotal([{name:"Tea",price:3,quantity:2}])); // 6
+console.log(cartTotal([{ name: "Tea", price: 3, quantity: 2 }])); // 6
 
 module.exports = {
   greeting,
