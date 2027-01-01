@@ -67,7 +67,21 @@ function removeDuplicates(items) {
 
 // 7. Word Counter: Return an object whose keys are words and values are
 // the number of times each word appears. Ignore letter case and punctuation.
-function wordCount(sentence) {}
+function wordCount(sentence) {
+  let cleanSentence = sentence.toLowerCase().split(/\s+/);
+  let result = {};
+
+  for (const word of cleanSentence) {
+    let cleanWord = word.replace(/[^\w]/g, "");
+    if (Object.hasOwn(result, cleanWord)) {
+      result[cleanWord]++;
+    } else {
+      result[cleanWord] = 1;
+    }
+  }
+
+  return result;
+}
 
 // 8. Student Average: Given an array of scores, return the average.
 // Return 0 for an empty array.
@@ -123,7 +137,7 @@ console.log(highestNumber([4, 10, 2])); // 10
 console.log("------------ 6 ------------");
 console.log(removeDuplicates([1, 1, 2, 3, 2])); // [1, 2, 3]
 console.log("------------ 7 ------------");
-// console.log(wordCount("Hi hi, team!"));           // { hi: 2, team: 1 }
+console.log(wordCount("Hi hi, team!")); // { hi: 2, team: 1 }
 console.log("------------ 8 ------------");
 // console.log(averageScore([80, 90, 100]));         // 90
 console.log("------------ 9 ------------");
