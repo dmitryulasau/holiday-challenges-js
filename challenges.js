@@ -142,7 +142,21 @@ function groupByNation(characters) {
 
 // 13. Async User Lookup: Fetch JSON from url and return the parsed data.
 // Throw a useful error if the response is not OK.
-async function fetchData(url) {}
+const url = "https://dummyjson.com/products/1";
+
+async function fetchData(url) {
+  try {
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error(`Something went wrong: ${response.status}`);
+    }
+
+    return await response.json();
+  } catch (error) {
+    throw error;
+  }
+}
 
 // 14. Retry: Run asyncTask up to attempts times. Return the first successful
 // result. If all attempts fail, throw the last error.
@@ -191,6 +205,10 @@ console.log(findCharacter(avatarCharacters, "Mai"));
 
 console.log("------------ 12 -----------");
 console.log(groupByNation(avatarCharacters));
+
+console.log("------------ 13 -----------");
+const data = await fetchData(url);
+console.log(data);
 
 export {
   greeting,
