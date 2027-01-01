@@ -54,7 +54,16 @@ function highestNumber(numbers) {
 // MEDIUM
 // 6. Remove Duplicates: Return a new array containing each value only once.
 // Keep the original order.
-function removeDuplicates(items) {}
+function removeDuplicates(items) {
+  const result = [];
+  for (let i = 0; i < items.length; i++) {
+    if (!result.includes(items[i])) {
+      result.push(items[i]);
+    }
+  }
+
+  return result;
+}
 
 // 7. Word Counter: Return an object whose keys are words and values are
 // the number of times each word appears. Ignore letter case and punctuation.
@@ -112,7 +121,7 @@ console.log(countVowels("Katara")); // 3
 console.log("------------ 5 ------------");
 console.log(highestNumber([4, 10, 2])); // 10
 console.log("------------ 6 ------------");
-// console.log(removeDuplicates([1, 1, 2, 3, 2]));   // [1, 2, 3]
+console.log(removeDuplicates([1, 1, 2, 3, 2])); // [1, 2, 3]
 console.log("------------ 7 ------------");
 // console.log(wordCount("Hi hi, team!"));           // { hi: 2, team: 1 }
 console.log("------------ 8 ------------");
