@@ -166,49 +166,63 @@ async function retry(asyncTask, attempts) {}
 // Methods: addBook(book), removeBook(id), findBook(id), getAvailableBooks().
 // A book has id, title, author, and checkedOut (boolean).
 class LibraryManager {
-  constructor() {}
-  addBook(book) {}
-  removeBook(id) {}
-  findBook(id) {}
-  getAvailableBooks() {}
+  constructor() {
+    this.books = [];
+  }
+
+  addBook(book) {
+    this.books.push(book);
+  }
+
+  removeBook(id) {
+    this.books = this.books.filter((book) => book.id !== id);
+  }
+
+  findBook(id) {
+    return this.books.find((book) => book.id === id);
+  }
+
+  getAvailableBooks() {
+    return this.books.filter((book) => book.checkedOut === false)
+  }
 }
 
 // Suggested self-checks (uncomment after completing the challenges):
-console.log("------------ 1 ------------");
-console.log(greeting("Aang")); // Welcome back, Aang!
-console.log("------------ 2 ------------");
-console.log(toFahrenheit(0)); // 32
-console.log("------------ 3 ------------");
-console.log(evenOrOdd(7)); // odd
-console.log("------------ 4 ------------");
-console.log(countVowels("Katara")); // 3
-console.log("------------ 5 ------------");
-console.log(highestNumber([4, 10, 2])); // 10
-console.log("------------ 6 ------------");
-console.log(removeDuplicates([1, 1, 2, 3, 2])); // [1, 2, 3]
-console.log("------------ 7 ------------");
-console.log(wordCount("Hi hi, team!")); // { hi: 2, team: 1 }
-console.log("------------ 8 ------------");
-console.log(averageScore([80, 90, 100])); // 90
-console.log("------------ 9 ------------");
-console.log(
-  highlyRatedMovies([
-    { title: "A", rating: 9 },
-    { title: "B", rating: 7 },
-  ]),
-);
-console.log("------------ 10 -----------");
-console.log(cartTotal([{ name: "Tea", price: 3, quantity: 2 }])); // 6
+// console.log("------------ 1 ------------");
+// console.log(greeting("Aang")); // Welcome back, Aang!
+// console.log("------------ 2 ------------");
+// console.log(toFahrenheit(0)); // 32
+// console.log("------------ 3 ------------");
+// console.log(evenOrOdd(7)); // odd
+// console.log("------------ 4 ------------");
+// console.log(countVowels("Katara")); // 3
+// console.log("------------ 5 ------------");
+// console.log(highestNumber([4, 10, 2])); // 10
+// console.log("------------ 6 ------------");
+// console.log(removeDuplicates([1, 1, 2, 3, 2])); // [1, 2, 3]
+// console.log("------------ 7 ------------");
+// console.log(wordCount("Hi hi, team!")); // { hi: 2, team: 1 }
+// console.log("------------ 8 ------------");
+// console.log(averageScore([80, 90, 100])); // 90
+// console.log("------------ 9 ------------");
+// console.log(
+//   highlyRatedMovies([
+//     { title: "A", rating: 9 },
+//     { title: "B", rating: 7 },
+//   ]),
+// );
+// console.log("------------ 10 -----------");
+// console.log(cartTotal([{ name: "Tea", price: 3, quantity: 2 }])); // 6
 
-console.log("------------ 11 -----------");
-console.log(findCharacter(avatarCharacters, "Mai"));
+// console.log("------------ 11 -----------");
+// console.log(findCharacter(avatarCharacters, "Mai"));
 
-console.log("------------ 12 -----------");
-console.log(groupByNation(avatarCharacters));
+// console.log("------------ 12 -----------");
+// console.log(groupByNation(avatarCharacters));
 
-console.log("------------ 13 -----------");
-const data = await fetchData(url);
-console.log(data);
+// console.log("------------ 13 -----------");
+// const data = await fetchData(url);
+// console.log(data);
 
 export {
   greeting,
@@ -226,3 +240,4 @@ export {
   retry,
   LibraryManager,
 };
+
