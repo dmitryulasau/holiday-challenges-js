@@ -40,7 +40,16 @@ function countVowels(word) {
 
 // 5. Find the Highest: Return the largest number in an array.
 // Assume the array contains at least one number.
-function highestNumber(numbers) {}
+function highestNumber(numbers) {
+  let max = numbers[0];
+  for (let i = 0; i < numbers.length; i++) {
+    if (numbers[i] > max) {
+      max = numbers[i];
+    }
+  }
+
+  return max;
+}
 
 // MEDIUM
 // 6. Remove Duplicates: Return a new array containing each value only once.
@@ -101,7 +110,7 @@ console.log(evenOrOdd(7)); // odd
 console.log("------------ 4 ------------");
 console.log(countVowels("Katara")); // 3
 console.log("------------ 5 ------------");
-// console.log(findHighest([4, 10, 2]));             // 10
+console.log(highestNumber([4, 10, 2])); // 10
 console.log("------------ 6 ------------");
 // console.log(removeDuplicates([1, 1, 2, 3, 2]));   // [1, 2, 3]
 console.log("------------ 7 ------------");
