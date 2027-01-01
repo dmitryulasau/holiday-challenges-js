@@ -126,10 +126,18 @@ function findCharacter(characters, searchName) {
 // 12. Group by Nation: Given character objects with a nation property,
 // return an object grouping characters into arrays by nation.
 function groupByNation(characters) {
-  let result = {}
-  for (let character of characters) {
+  const result = characters.reduce((acc, character) => {
+    if (!Object.hasOwn(acc, character.nation)) {
+      acc[character.nation] = [];
+    }
+    return acc;
+  }, {});
 
+  for (let character of characters) {
+    result[character.nation].push(character);
   }
+
+  return result;
 }
 
 // 13. Async User Lookup: Fetch JSON from url and return the parsed data.
@@ -181,6 +189,8 @@ console.log(cartTotal([{ name: "Tea", price: 3, quantity: 2 }])); // 6
 console.log("------------ 11 -----------");
 console.log(findCharacter(avatarCharacters, "Mai"));
 
+console.log("------------ 12 -----------");
+console.log(groupByNation(avatarCharacters));
 
 export {
   greeting,
